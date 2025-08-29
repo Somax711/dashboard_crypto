@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Criptomonedas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-dark text-white">
+  <div class="container py-4">
+    <header class="text-center mb-3">
+      <h1>📊 Dashboard Criptomonedas</h1>
+      <p class="text-secondary mb-2">Elige monedas, moneda fiat y el intervalo de actualización.</p>
+      <small id="lastUpdate" class="text-secondary">—</small>
+    </header>
+
+    <!-- Controls -->
+    <div class="card mb-3 bg-secondary bg-opacity-10 border-0">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-6">
+            <label class="form-label">Seleccionar criptomonedas</label>
+            <select id="coinSelect" multiple size="6" class="form-select">
+              {% for id, name in coins.items() %}
+                <option value="{{ id }}" {% if id in ['bitcoin','ethereum','cardano'] %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Moneda fiat</label>
+            <select id="fiatSelect" class="form-select">
+              <option value="usd" selected>USD</option>
+              <option value="clp">CLP</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Intervalo actualización</label>
+            <select id="intervalSelect" class="form-select">
+              <option value="5000">5s</option>
+              <option value="10000" selected>10s</option>
+              <option value="30000">30s</option>
+              <option value="60000">60s</option>
+            </select>
+          </div>
+
+          <div class="col-md-2 d-grid">
+            <button id="applyBtn" class="btn btn-primary">Aplicar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <section id="cardsContainer" class="row g-3 mb-4"></section>
+
+    <!-- Gráfico -->
+    <section class="card p-3 bg-secondary bg-opacity-10">
+      <div style="height:380px;">
+        <canvas id="cryptoChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
